@@ -1,0 +1,2844 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALENCIA — Алматыдағы заманауи қонақүй және брондау</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-soft: #f2efe9;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #111827;
+      --accent-hover: #27272a;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 20px 50px rgba(17, 24, 39, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Lora', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .logo span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover { color: var(--text); background: var(--surface-soft); }
+    .nav-btn.active { background: var(--accent); color: #fff; }
+
+    .badge-count {
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Pages */
+    .page-view { display: none; animation: fadeIn 0.25s ease; }
+    .page-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section { padding: 64px 0; }
+    .section-soft { background: var(--surface-soft); }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+
+    .section-head p { color: var(--text-muted); }
+
+    /* Hero */
+    .hero { padding: 56px 0 32px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.15;
+      margin: 10px 0 16px;
+    }
+
+    .hero p { color: var(--text-muted); font-size: 1.02rem; }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      min-height: 360px;
+      background-color: #18181b;
+      background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1400&q=85');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(17, 24, 39, 0.12) 0%,
+        rgba(17, 24, 39, 0.05) 45%,
+        rgba(17, 24, 39, 0.82) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-card-top,
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-badge {
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fef3c7;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-visual h3 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .hero-visual p {
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--text); background: var(--surface); }
+
+    .btn-ghost { background: var(--surface-soft); color: var(--text); }
+    .btn-ghost:hover { background: #e7e5e4; }
+
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Quick search */
+    .search-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    /* Grids & Cards */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tag-pill {
+      align-self: flex-start;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Restaurant Dish Photo */
+    .dish-photo {
+      width: 100%;
+      height: 195px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #f2efe9;
+    }
+
+    .dish-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .dish-photo img {
+      transform: scale(1.03);
+    }
+
+    /* Linked Multi-Angle Room Gallery */
+    .room-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .room-stage {
+      position: relative;
+      height: 250px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #18181b;
+    }
+
+    .room-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease, object-position 0.3s ease;
+    }
+
+    .room-stage-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 32px 14px 12px;
+      background: linear-gradient(to top, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.25), transparent);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .room-angle-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fef3c7;
+    }
+
+    .angle-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .angle-tab {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .angle-tab:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .angle-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .perks-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .perks-list li::before {
+      content: "• ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price { font-size: 1.15rem; font-weight: 700; }
+    .price small { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Smart Room */
+    .smart-room-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+    }
+
+    .room-simulator {
+      border-radius: var(--radius-md);
+      padding: 24px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #fef3c7, #fde68a);
+      color: #18181b;
+      transition: all 0.35s ease;
+      border: 1px solid var(--border);
+    }
+
+    .room-simulator.lights-off {
+      background: linear-gradient(145deg, #090d16, #1e293b);
+      color: #f8fafc;
+    }
+
+    .room-simulator.curtains-closed {
+      box-shadow: inset 0 0 0 8px rgba(17, 24, 39, 0.14);
+    }
+
+    .sim-status-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .sim-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #18181b;
+    }
+
+    .lights-off .sim-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .sim-sub { font-size: 0.86rem; opacity: 0.85; }
+
+    .controls-stack { display: flex; flex-direction: column; gap: 16px; }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .aroma-row { flex-direction: column; align-items: stretch; }
+    .control-title { font-weight: 600; font-size: 0.95rem; }
+
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-state-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+
+    .switch-track {
+      width: 48px;
+      height: 26px;
+      background: #d4d4d8;
+      border-radius: 999px;
+      padding: 3px;
+      transition: background 0.25s;
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-track.active { background: var(--accent); justify-content: flex-end; }
+
+    .switch-thumb {
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .temp-stepper { display: inline-flex; align-items: center; gap: 10px; }
+
+    .temp-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .temp-readout { font-weight: 700; min-width: 48px; text-align: center; }
+
+    .aroma-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
+    .aroma-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .aroma-chip.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Forms & Custom Select */
+    .form-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .v-select { position: relative; }
+
+    .v-select-trigger {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .v-select-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .v-select.open .v-select-menu { display: block; }
+
+    .v-select-option {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .v-select-option:hover { background: var(--surface-soft); }
+    .v-select-option.selected { font-weight: 700; color: var(--gold); }
+
+    .addon-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      background: var(--bg);
+    }
+
+    .addon-left { display: flex; align-items: center; gap: 8px; }
+
+    .calc-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .calc-line { display: flex; justify-content: space-between; font-size: 0.92rem; }
+    .calc-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.2rem;
+      font-weight: 700;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .voucher-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.88rem;
+      border: 1px solid #a7f3d0;
+    }
+
+    .voucher-box.show { display: block; }
+
+    .booking-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .dish-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .fact-stat {
+      font-size: 1.6rem;
+      font-weight: 700;
+      font-family: 'Lora', serif;
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 600px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Concierge */
+    .concierge-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .chat-drawer {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 76px;
+      width: 350px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 160;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .chat-drawer.open { display: flex; }
+
+    .chat-head {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .chat-messages {
+      padding: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      max-width: 88%;
+    }
+
+    .msg.bot { background: var(--surface); border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .quick-chip {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 0 24px;
+      margin-top: 40px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .smart-room-box, .grid-4, .grid-3, .grid-2, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .search-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <button class="logo" type="button" onclick="openPage('home')">VALENCIA<span>ALMATY HOTEL</span></button>
+      <nav>
+        <ul>
+          <li><button class="nav-btn active" type="button" data-page="home" onclick="openPage('home')">Басты бет</button></li>
+          <li><button class="nav-btn" type="button" data-page="about" onclick="openPage('about')">Біз туралы</button></li>
+          <li><button class="nav-btn" type="button" data-page="rooms" onclick="openPage('rooms')">Нөмірлер</button></li>
+          <li><button class="nav-btn" type="button" data-page="restaurant" onclick="openPage('restaurant')">Мейрамхана</button></li>
+          <li><button class="nav-btn" type="button" data-page="services" onclick="openPage('services')">Сервис пен Smart Room</button></li>
+          <li><button class="nav-btn" type="button" data-page="booking" onclick="openPage('booking')">Брондау</button></li>
+          <li><button class="nav-btn" type="button" data-page="mybookings" onclick="openPage('mybookings')">Менің броньдарым <span class="badge-count" id="bookingsBadge">0</span></button></li>
+          <li><button class="nav-btn" type="button" data-page="contacts" onclick="openPage('contacts')">Байланыс</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. БАСТЫ БЕТ -->
+    <div class="page-view active" id="page-home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="section-tag">Алматы • Жайлылық, технология және қонақжайлылық</span>
+            <h1>VALENCIA қонақүйіндегі заманауи демалыс</h1>
+            <p>Іле Алатауына көрініс ашылатын жарық әрі жайлы қонақүй. Smart Room басқаруы, Mobile Key, жеке консьерж, трансфер, таңғы ас, авторлық мейрамхана және онлайн лезде брондау.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" onclick="openPage('booking')">Нөмір брондау</button>
+              <button class="btn btn-outline" type="button" onclick="openPage('rooms')">Нөмірлер фотосы</button>
+              <button class="btn btn-ghost" type="button" onclick="openPage('restaurant')">Мейрамхана мәзірі</button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span class="hero-badge">VALENCIA • ALMATY</span>
+            </div>
+            <div class="hero-visual">
+              <h3>Royal Panorama Penthouse</h3>
+              <p>Таңғы ас, SPA және трансфер мүмкіндігі • 120 000 ₸ / түн</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="search-bar">
+          <div class="search-grid">
+            <div class="field" style="margin: 0;">
+              <label for="quickCheckin">Кіру күні</label>
+              <input type="date" id="quickCheckin" />
+            </div>
+            <div class="field" style="margin: 0;">
+              <label>Түндер саны</label>
+              <div class="v-select" id="vselect-quickNights" data-value="2"></div>
+            </div>
+            <div class="field" style="margin: 0;">
+              <label>Қонақтар</label>
+              <div class="v-select" id="vselect-quickGuests" data-value="2"></div>
+            </div>
+            <div class="field" style="margin: 0;">
+              <label>Талап</label>
+              <div class="v-select" id="vselect-quickComfort" data-value="all"></div>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="applyQuickSearch()">Іздеу</button>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Қонақтарға арналған ерекшеліктер</span>
+            <h2>VALENCIA артықшылықтары мен комплименттері</h2>
+            <p>Әр қонаққа ыңғайлы жағдай жасау үшін технология мен жылы қызметті біріктірдік.</p>
+          </div>
+          <div class="grid-4">
+            <div class="card">
+              <span class="tag-pill">Комплимент</span>
+              <h3>Туған күн және таңғы ас</h3>
+              <p>Туған күн иелеріне тәтті комплимент, ал кейбір тарифтерде нөмірге таңғы ас және бос орын болса санатты тегін көтеру.</p>
+            </div>
+            <div class="card">
+              <span class="tag-pill">Smart &amp; Mobile</span>
+              <h3>Smart Room &amp; Mobile Key</h3>
+              <p>Смартфон арқылы есік ашу, жарық, перде, кондиционер және хош иіс (Fragrance Menu) басқаруы.</p>
+            </div>
+            <div class="card">
+              <span class="tag-pill">Уақыт еркіндігі</span>
+              <h3>Early / Late &amp; Багаж</h3>
+              <p>Ерте келу (Early Check-in), кеш шығу (Late Check-out), тегін багаж сақтау және шыққаннан кейін де демалыс аймағы.</p>
+            </div>
+            <div class="card">
+              <span class="tag-pill">Демалыс &amp; Сервис</span>
+              <h3>SPA, Трансфер, Pet-Friendly</h3>
+              <p>Әуежайдан трансфер, бассейн мен SPA, жануарларға арналған арнайы жағдай және жеке мини-бар (Mini-bar).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-soft">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Қонақтар пікірі</span>
+            <h2>Соңғы пікірлер мен бағалар</h2>
+            <p>Төмендегі пікірлерді көре аласыз немесе «Менің броньдарым» бөлімінде өз пікіріңізді қалдыра аласыз.</p>
+          </div>
+          <div class="grid-3" id="homeReviewsList"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- БІЗ ТУРАЛЫ -->
+    <div class="page-view" id="page-about">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Қонақүй тарихы мен философиясы</span>
+            <h2>VALENCIA туралы: тау саясындағы заманауи тыныштық</h2>
+            <p>VALENCIA қонақүйі Алматының ең жасыл әрі жанға жайлы бөлігінде іскерлік ырғақ пен табиғи тыныштықты үйлестіру мақсатында құрылды.</p>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: 36px;">
+            <div class="card">
+              <div class="fact-stat">24/7</div>
+              <h3>Үздіксіз қабылдау мен сервис</h3>
+              <p>Тәулік бойы консьерж, Room Service және техникалық қолдау — түнгі рейспен келсеңіз де, бәрі дайын.</p>
+            </div>
+            <div class="card">
+              <div class="fact-stat">36 дБ</div>
+              <h3>Акустикалық тыныштық</h3>
+              <p>Қос акустикалық әйнек пен тығыз есіктер қала шуын барынша азайтып, терең ұйқыға жағдай жасайды.</p>
+            </div>
+            <div class="card">
+              <div class="fact-stat">100%</div>
+              <h3>Фильтрленген ауа мен су</h3>
+              <p>Нөмірлерде көпсатылы ауа сүзгісі мен жұмсартылған минералды су жүйесі орнатылған.</p>
+            </div>
+            <div class="card">
+              <div class="fact-stat">42</div>
+              <h3>Таңдаулы нөмір мен люкс</h3>
+              <p>Ықшам іскерлік нөмірлерден бастап панорамалық пентхаусқа дейін әр сапарға бейімделген кеңістік.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="tag-pill">Қызықты деректер</span>
+              <h3>VALENCIA қонақүйінің ерекше 5 фактісі</h3>
+              <ul class="perks-list">
+                <li><strong>«Алтын сағат» терезелері:</strong> Оңтүстік-шығысқа қараған нөмірлерде күн шыққанда Іле Алатауының жоталары алтын реңкке боялады.</li>
+                <li><strong>Жеке хош иіс формуласы:</strong> Лоббидегі және Fragrance Menu-дегі композициялар тау аршасы, ақ шай және цитрус ноталарынан құралған.</li>
+                <li><strong>«Кешкі кітапхана» сағаты:</strong> 20:00-ден кейін демалыс аймағында жылы шөп шайы мен заманауи проза/бизнес кітаптар топтамасы ұсынылады.</li>
+                <li><strong>Эко-үйлесімділік:</strong> Smart Room жүйесі қонақ нөмірден шыққанда артық энергияны автоматты түрде үнемдейді.</li>
+                <li><strong>Pet-Friendly қамқорлығы:</strong> Төрт аяқты қонақтарға арналған таза төсеніш, су/жем ыдысы және жақын маңдағы серуен бағыттарының картасы беріледі.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="tag-pill">Концепция</span>
+              <h3>Неліктен «VALENCIA»?</h3>
+              <p>Атауымыз күн сәулесіне толы жылы атмосфераны, қонақжайлылық мәдениетін және заманауи сәулеттік тазалықты білдіреді. Алматының таза тау самалы мен қалалық жайлылығы бір кеңістікте тоғысады.</p>
+              <p>Біз үшін қонақүй — жай ғана түнейтін орын емес, сапар барысында күш жинайтын, жұмыс істейтін және ерекше күндерді атап өтетін кеңістік.</p>
+              <div class="card-footer">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Достық даңғылы, 114 • Алматы</span>
+                <button class="btn btn-sm btn-primary" type="button" onclick="openPage('rooms')">Нөмірлерді көру</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. НӨМІРЛЕР -->
+    <div class="page-view" id="page-rooms">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Нөмірлер қоры • 14 нөмір • 3 ракурс</span>
+            <h2>Біздің нөмірлер мен тарифтер</h2>
+            <p>Әр нөмірдегі 1-ракурс, 2-ракурс және 3-ракурс сол нөмірдің критерийлеріне сай құрылған бөлек кадрлардан тұрады.</p>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-chip active" type="button" onclick="filterRooms('all', this)">Барлығы</button>
+            <button class="filter-chip" type="button" onclick="filterRooms('business', this)">Іскерлік</button>
+            <button class="filter-chip" type="button" onclick="filterRooms('family', this)">Отбасылық</button>
+            <button class="filter-chip" type="button" onclick="filterRooms('pet', this)">Pet-Friendly</button>
+            <button class="filter-chip" type="button" onclick="filterRooms('vip', this)">VIP / Люкс</button>
+          </div>
+
+          <div class="grid-2" id="roomsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- МЕЙРАМХАНА -->
+    <div class="page-view" id="page-restaurant">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">VALENCIA Kitchen &amp; Lounge</span>
+            <h2>Қонақүй мейрамханасының мәзірі</h2>
+            <p>Әр тағамға оның дәмі, құрамы және берілу стиліне сай эстетикалық фото қосылды. Таңғы асты мейрамханада немесе нөміріңізде (Room Service) тапсырыс беруге болады.</p>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-chip active" type="button" onclick="filterDishes('all', this)">Барлық тағамдар</button>
+            <button class="filter-chip" type="button" onclick="filterDishes('breakfast', this)">Таңғы астар</button>
+            <button class="filter-chip" type="button" onclick="filterDishes('mains', this)">Негізгі тағамдар</button>
+            <button class="filter-chip" type="button" onclick="filterDishes('pasta', this)">Паста &amp; Ыстық</button>
+            <button class="filter-chip" type="button" onclick="filterDishes('drinks', this)">Десерт пен Сусын</button>
+          </div>
+
+          <div class="grid-3" id="menuGrid"></div>
+
+          <div class="form-panel" style="margin-top: 28px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <div>
+                <h3>Таңдалған тағамдар тізімі (Броньға қосу үшін)</h3>
+                <p id="selectedDishesSummary" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Әзірге тағам таңдалмаған. Карточкадағы «Тізімге қосу» батырмасын басыңыз.</p>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-ghost btn-sm" type="button" onclick="clearSelectedDishes()">Тазарту</button>
+                <button class="btn btn-primary btn-sm" type="button" onclick="applyDishesToBooking()">Брондау тілегіне өткізу</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. СЕРВИС ПЕН SMART ROOM -->
+    <div class="page-view" id="page-services">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Интерактивті басқару</span>
+            <h2>Smart Room симуляторы</h2>
+            <p>Нөмір ішіндегі жарықты, пердені, температураны және бөлме хош иісін (Fragrance Menu) қазір тексеріп көріңіз.</p>
+          </div>
+
+          <div class="smart-room-box">
+            <div class="room-simulator" id="smartSimulator">
+              <div>
+                <div class="sim-status-row" id="simBadges"></div>
+              </div>
+              <div>
+                <h3 id="simTitle" style="font-size: 1.7rem; margin-bottom: 6px;">Smart Suite — Жарық және жайлылық</h3>
+                <p class="sim-sub" id="simDesc">Жарық: қосулы, перде: ашық, температура: 22°C, Fragrance Menu: «Ақ шай &amp; Бергамот».</p>
+              </div>
+            </div>
+
+            <div class="controls-stack">
+              <div class="control-row">
+                <div>
+                  <div class="control-title">Жарықтандыру (Smart Light)</div>
+                  <div class="sim-sub">Кіру кезінде автоматты жарық және кешкі режим</div>
+                </div>
+                <div class="switch-wrap" onclick="toggleSmartLight()">
+                  <span class="switch-state-label" id="lightStateLabel">Қосулы</span>
+                  <div class="switch-track active" id="lightTrack">
+                    <div class="switch-thumb"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div>
+                  <div class="control-title">Перделер (Smart Curtains)</div>
+                  <div class="sim-sub">Іле Алатауына көріністі ашу немесе жабу</div>
+                </div>
+                <div class="switch-wrap" onclick="toggleCurtain()">
+                  <span class="switch-state-label" id="curtainStateLabel">Ашық</span>
+                  <div class="switch-track active" id="curtainTrack">
+                    <div class="switch-thumb"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div>
+                  <div class="control-title">Климат-бақылау</div>
+                  <div class="sim-sub">Дауыспен және панельден жайлы температураны орнату</div>
+                </div>
+                <div class="temp-stepper">
+                  <button type="button" class="temp-btn" onclick="changeTemp(-1)">−</button>
+                  <span class="temp-readout"><span id="tempVal">22</span>°C</span>
+                  <button type="button" class="temp-btn" onclick="changeTemp(1)">+</button>
+                </div>
+              </div>
+
+              <div class="control-row aroma-row">
+                <div>
+                  <div class="control-title">Fragrance Menu (Бөлме хош иісі)</div>
+                  <div class="sim-sub">Нөмірге таңдалған ароматты қосу</div>
+                </div>
+                <div class="aroma-chips" id="aromaChips">
+                  <button type="button" class="aroma-chip active" data-aroma="Ақ шай & Бергамот" onclick="selectAroma(this)">🍵 Ақ шай &amp; Бергамот</button>
+                  <button type="button" class="aroma-chip" data-aroma="Кедр & Орман" onclick="selectAroma(this)">🌲 Кедр &amp; Орман</button>
+                  <button type="button" class="aroma-chip" data-aroma="Лаванда & Түн" onclick="selectAroma(this)">🌿 Лаванда &amp; Түн</button>
+                  <button type="button" class="aroma-chip" data-aroma="Цитрус & Жасмин" onclick="selectAroma(this)">✨ Цитрус &amp; Жасмин</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-soft">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Толық қызмет тізімі</span>
+            <h2>Заманауи қонақүй сервисі</h2>
+            <p>Брондау кезінде қажетті қызметтерді таңдап, сапарыңызды өзіңізге бейімдей аласыз.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <span class="tag-pill">Ыңғайлылық</span>
+              <h3>Нөмірдегі қызметтер</h3>
+              <ul class="perks-list">
+                <li>Room Service — тағам мен сусынды нөмірге жеткізу</li>
+                <li>Pillow Menu — ортопедиялық, мамық және гипоаллергенді жастықтар</li>
+                <li>Turn-down Service — кешкі ұйқыға нөмірді дайындау</li>
+                <li>Personalized Mini-bar — қалауыңызға сай сусындар</li>
+                <li>Wake-up Call — ояту қоңырауы</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag-pill">Демалыс &amp; Белсенділік</span>
+              <h3>Ойын-сауық және SPA</h3>
+              <ul class="perks-list">
+                <li>Тегін бассейн, сауна және SPA аймағы</li>
+                <li>Фитнес-зал және заманауи ойын бөлмесі</li>
+                <li>Кешкі кинотеатр және тыныш кітапхана</li>
+                <li>VR-аймақ және Алматы бойынша экскурсиялар</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag-pill">Ерекше жағдайлар</span>
+              <h3>Арнайы ұсыныстар</h3>
+              <ul class="perks-list">
+                <li>Surprise Service — мерейтой мен тосынсыйлар ұйымдастыру</li>
+                <li>Туған күнге комплимент және таңғы асқа жеңілдік</li>
+                <li>Laundry Service — киім жуу және үтіктеу</li>
+                <li>Әуежайдан трансфер және бос нөмір болса санатты көтеру</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. БРОНДАУ -->
+    <div class="page-view" id="page-booking">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Лезде есептеу және растау</span>
+            <h2>Онлайн брондау</h2>
+            <p>Нөмірді, түн санын, қосымша қызметтерді және промокодты таңдаңыз. Промокод: <strong>VALENCIA10</strong> (-10%).</p>
+          </div>
+
+          <div class="grid-2" style="align-items: start;">
+            <form class="form-panel" id="bookingForm" onsubmit="submitBooking(event)">
+              <div class="field">
+                <label>Нөмір санаты</label>
+                <div class="v-select" id="vselect-bRoom" data-value="standard"></div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bCheckin">Кіру күні</label>
+                  <input type="date" id="bCheckin" required onchange="recalcBooking()" />
+                </div>
+                <div class="field">
+                  <label for="bNights">Түндер саны</label>
+                  <input type="number" id="bNights" min="1" max="30" value="2" required oninput="recalcBooking()" />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>Қонақтар саны</label>
+                  <div class="v-select" id="vselect-bGuests" data-value="2"></div>
+                </div>
+                <div class="field">
+                  <label>Pillow Menu (Жастық таңдау)</label>
+                  <div class="v-select" id="vselect-bPillow" data-value="Классикалық мамық"></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Қосымша қызметтер</label>
+                <label class="addon-box">
+                  <span class="addon-left"><input type="checkbox" class="b-addon" data-price="4500" data-per-night="1" onchange="recalcBooking()" /> Таңғы ас (нөмірге немесе мейрамханаға)</span>
+                  <strong>+4 500 ₸ / түн</strong>
+                </label>
+                <label class="addon-box">
+                  <span class="addon-left"><input type="checkbox" class="b-addon" data-price="12000" data-per-night="0" onchange="recalcBooking()" /> Әуежайдан трансфер</span>
+                  <strong>+12 000 ₸</strong>
+                </label>
+                <label class="addon-box">
+                  <span class="addon-left"><input type="checkbox" class="b-addon" data-price="8000" data-per-night="0" onchange="recalcBooking()" /> SPA, бассейн және VR-аймақ пакеті</span>
+                  <strong>+8 000 ₸</strong>
+                </label>
+                <label class="addon-box">
+                  <span class="addon-left"><input type="checkbox" class="b-addon" data-price="6000" data-per-night="0" onchange="recalcBooking()" /> Early Check-in / Late Check-out + Surprise Service</span>
+                  <strong>+6 000 ₸</strong>
+                </label>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bName">Қонақтың аты-жөні</label>
+                  <input type="text" id="bName" placeholder="Мысалы: Айдана Серікқызы" required />
+                </div>
+                <div class="field">
+                  <label for="bPhone">Телефон нөмірі</label>
+                  <input type="tel" id="bPhone" placeholder="+7 (707) 000-00-00" required />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="bPromo">Промокод (міндетті емес)</label>
+                  <input type="text" id="bPromo" placeholder="VALENCIA10" oninput="recalcBooking()" />
+                </div>
+                <div class="field">
+                  <label>Төлем тәсілі</label>
+                  <div class="v-select" id="vselect-bPayMethod" data-value="Kaspi QR / Карта (онлайн)"></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="bWish">Ерекше тілектер (туған күн, жануар, тосынсый, мейрамхана тағамдары)</label>
+                <input type="text" id="bWish" placeholder="Мысалы: Туған күнге комплимент немесе кішкентай ит..." />
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Брондауды рәсімдеу</button>
+              <div class="voucher-box" id="bookingVoucher"></div>
+            </form>
+
+            <div class="form-panel">
+              <h3>Баға есебі</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 18px;">Барлық есептеулер Қазақстан теңгесімен (₸) нақты уақытта жаңарады.</p>
+              <div class="calc-card">
+                <div class="calc-line"><span>Нөмір бағасы (1 түн):</span><strong id="cRoomPrice">0 ₸</strong></div>
+                <div class="calc-line"><span>Түндер саны:</span><strong id="cNights">2 түн</strong></div>
+                <div class="calc-line"><span>Қосымша қызметтер:</span><strong id="cAddons">0 ₸</strong></div>
+                <div class="calc-line"><span>Жеңілдік:</span><strong id="cDiscount" style="color: var(--success-text);">0 ₸</strong></div>
+                <div class="calc-total"><span>Төлеуге:</span><span id="cTotal">0 ₸</span></div>
+              </div>
+              <div style="margin-top: 18px; font-size: 0.85rem; color: var(--text-muted);">
+                <p>✓ Расталған бронь «Менің броньдарым» бөлімінде сақталады — оны тексеруге және басқаруға болады.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. МЕНІҢ БРОНЬДАРЫМ + ПІКІР ҚАЛДЫРУ -->
+    <div class="page-view" id="page-mybookings">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Жеке кабинет</span>
+            <h2>Менің броньдарым және пікірлер</h2>
+            <p>Рәсімделген броньдарды қараңыз, қажет болса бас тартыңыз немесе қонақүй туралы пікір жазыңыз.</p>
+          </div>
+
+          <div class="grid-2" style="align-items: start;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap;">
+                <h3>Сақталған броньдар</h3>
+                <button class="btn btn-sm btn-primary" type="button" onclick="openPage('booking')">+ Жаңа бронь</button>
+              </div>
+              <div id="myBookingsList"></div>
+            </div>
+
+            <form class="form-panel" onsubmit="addReview(event)">
+              <h3>Пікір қалдыру</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 16px;">Пікіріңіз сайтта бірден жарияланады.</p>
+              <div class="field">
+                <label for="revName">Атыңыз</label>
+                <input type="text" id="revName" placeholder="Мысалы: Данияр" required />
+              </div>
+              <div class="field">
+                <label>Бағаңыз</label>
+                <div class="v-select" id="vselect-revRating" data-value="5"></div>
+              </div>
+              <div class="field">
+                <label for="revText">Пікір мәтіні</label>
+                <textarea id="revText" rows="3" placeholder="Қонақүй мен қызметтер туралы әсеріңіз..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-outline" style="width: 100%;">Пікірді жариялау</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. БАЙЛАНЫС -->
+    <div class="page-view" id="page-contacts">
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Байланыс және мекенжай</span>
+            <h2>Бізбен хабарласыңыз</h2>
+            <p>Алматы қаласы, Достық даңғылы, 114 • Тәулік бойы қабылдау бөлімі (24/7).</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>VALENCIA Almaty Hotel</h3>
+              <p><strong>Мекенжай:</strong> Алматы қ., Достық даңғылы, 114</p>
+              <p><strong>Телефон (24/7):</strong> <span id="contactPhone247">+7 777 113 2242</span></p>
+              <p><strong>Брондау:</strong> <span id="contactPhoneBooking">+7 771 163 1421</span></p>
+              <p><strong>Email:</strong> booking@valencia-almaty.kz</p>
+              <p><strong>Check-in / Check-out:</strong> 14:00 / 12:00 (Early &amp; Late қолжетімді)</p>
+              <div style="margin-top: 12px;">
+                <button class="btn btn-sm btn-ghost" type="button" onclick="toggleChat(true)">Чат-консьержді ашу</button>
+              </div>
+            </div>
+
+            <form class="form-panel" onsubmit="sendContact(event)">
+              <h3>Кері байланыс формасы</h3>
+              <div class="field">
+                <label for="ctName">Атыңыз</label>
+                <input type="text" id="ctName" placeholder="Атыңыз" required />
+              </div>
+              <div class="field">
+                <label for="ctPhone">Байланыс дерегі</label>
+                <input type="text" id="ctPhone" placeholder="+7 ... немесе email" required />
+              </div>
+              <div class="field">
+                <label for="ctMsg">Хабарлама</label>
+                <textarea id="ctMsg" rows="3" placeholder="Сұрағыңызды немесе өтінішіңізді жазыңыз..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Жіберу</button>
+              <div class="voucher-box" id="contactReply"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Модальное окно подробностей номера с ракурсами -->
+  <div class="modal-backdrop" id="roomModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 id="modalRoomTitle" style="font-size: 1.7rem;"></h3>
+        <button class="btn btn-sm btn-ghost" type="button" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalRoomGallery" style="margin-bottom: 14px;"></div>
+      <p id="modalRoomDesc" style="color: var(--text-muted); margin-bottom: 14px;"></p>
+      <ul class="perks-list" id="modalRoomPerks"></ul>
+      <div class="card-footer">
+        <div class="price" id="modalRoomPrice"></div>
+        <button class="btn btn-primary" type="button" id="modalBookBtn">Брондауға өту</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Онлайн-консьерж на сайте -->
+  <button class="concierge-fab" type="button" onclick="toggleChat()">💬 Консьерж</button>
+  <div class="chat-drawer" id="chatDrawer">
+    <div class="chat-head">
+      <span>VALENCIA Digital Concierge</span>
+      <button class="btn btn-sm btn-ghost" type="button" onclick="toggleChat(false)">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Сәлеметсіз бе! Мен VALENCIA қонақүйінің виртуалды консьержімін. Таңғы ас, трансфер, мейрамхана, Smart Room, жануарлармен кіру немесе промокод туралы сұраңыз.</div>
+    </div>
+    <div class="quick-chips">
+      <button class="quick-chip" type="button" onclick="askBot('Таңғы ас пен трансфер')">Таңғы ас / Трансфер</button>
+      <button class="quick-chip" type="button" onclick="askBot('Мейрамхана мәзірі')">Мейрамхана</button>
+      <button class="quick-chip" type="button" onclick="askBot('Промокод')">Промокод</button>
+      <button class="quick-chip" type="button" onclick="askBot('Smart Room және кілт')">Smart Room</button>
+      <button class="quick-chip" type="button" onclick="askBot('Жануарлармен (Pet-Friendly)')">Pet-Friendly</button>
+    </div>
+    <form class="chat-input-row" onsubmit="sendChatInput(event)">
+      <input type="text" id="chatInput" placeholder="Сұрақ жазыңыз..." />
+      <button type="submit" class="btn btn-sm btn-primary">➤</button>
+    </form>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="logo" style="font-size: 1.5rem;">VALENCIA<span>ALMATY HOTEL</span></div>
+          <p>Халықаралық білім беру корпорациясы • Қазақ-Америка университеті (ҚАУ)</p>
+          <p>БжАТ факультеті • Білім беру бағдарламасы: Қаржы (Фин-26-1к)</p>
+        </div>
+        <div>
+          <p><strong>Пән:</strong> Ақпараттық-коммуникациялық технологиялар (АКТ)</p>
+          <p><strong>Орындағандар:</strong> Ташетов Аспандияр, Адайбек Қанат</p>
+          <p><strong>Қала:</strong> Алматы • Валюта: теңге (₸)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 VALENCIA Hotel. Барлық құқықтар қорғалған.</span>
+        <button class="btn btn-sm btn-ghost" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">Жоғарыға оралу ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TELEGRAM_BOT_TOKEN = '9241935876:AAHtIjKupwWgWpGuDLyEntUt44o3hjwpnWw';
+    const TELEGRAM_CHAT_ID = '1021673528';
+    const PHONE_24_7 = '+7 777 113 2242';
+    const PHONE_BOOKING = '+7 771 163 1421';
+
+    const ROOMS_DATA = [
+      {
+        id: 'standard',
+        name: 'Standard Comfort',
+        category: 'business',
+        area: '28 м² • 1–2 қонақ',
+        tag: 'Іскерлік сапар',
+        price: 32000,
+        desc: 'Іскерлік сапарлар мен қысқа демалысқа арналған ыңғайлы нөмір: жазу үстелі, Smart TV, жоғары жылдамдықты Wi-Fi және дыбыс оқшаулауы бар.',
+        perks: ['Smart TV & Wi-Fi', 'Pillow Menu (таңдау бойынша)', 'Тегін багаж сақтау', 'Туған күн комплименті'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Standard Comfort нөмірінің толық ішкі көрінісі',
+            src: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Нөмірдегі жұмыс үстелі және отыру орны',
+            src: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жұмсақ жаймалы төсек және тыныш демалыс аймағы',
+            src: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 55%'
+          }
+        ]
+      },
+      {
+        id: 'deluxe',
+        name: 'Deluxe Mountain Smart',
+        category: 'business vip pet',
+        area: '42 м² • 2–3 қонақ',
+        tag: 'Smart Room + Тау көрінісі',
+        price: 48000,
+        desc: 'Іле Алатауына панорамалық көрінісі бар заманауи нөмір. Жарық, перде және температураны басқару (Smart Room) мен Fragrance Menu қолжетімді.',
+        perks: ['Smart Room & Mobile Key', 'Fragrance Menu (хош иіс таңдау)', 'Бассейн мен SPA-ға кіру', 'Pet-Friendly (келісім бойынша)'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Deluxe нөмірінің кең ішкі кеңістігі',
+            src: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Алатау жоталары мен табиғи тау пейзажы',
+            src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 45%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Заманауи Smart жарық және жайлы жатын аймағы',
+            src: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'suite',
+        name: 'Valencia Family Suite',
+        category: 'family vip pet',
+        area: '65 м² • 2–4 қонақ',
+        tag: 'Отбасылық люкс',
+        price: 75000,
+        desc: 'Бөлек қонақ бөлмесі мен жатын бөлмесі бар кең люкс. Отбасымен демалуға, киім үтіктеу/жуу сервисіне және кешкі тыныш демалысқа өте ыңғайлы.',
+        perks: ['2 бөлме + қонақ аймағы', 'Turn-down Service (кешкі дайындық)', 'SPA, сауна және ойын аймағы', 'Pet-Friendly қолдауы'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Family Suite қонақ бөлмесі мен диван аймағы',
+            src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Жайлы отыру үстелі және демалыс бұрышы',
+            src: 'https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 55%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Кең жатын бөлме және люкс демалыс аймағы',
+            src: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'penthouse',
+        name: 'Royal Panorama Penthouse',
+        category: 'vip family',
+        area: '95 м² • 4 қонаққа дейін',
+        tag: 'Премиум резиденция',
+        price: 120000,
+        desc: 'Жеке террасасы, толық Smart Room жүйесі, жеке мини-бар және арнайы консьерж қолдауы бар ең жоғарғы деңгейдегі нөмір.',
+        perks: ['Жеке терраса және панорама', 'Personalized Mini-bar & Surprise Service', 'Early Check-in / Late Check-out', 'Толық SPA & Wellness пакеті'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Penthouse резиденциясының кең панорамалық бөлмесі',
+            src: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Кең VIP кереует және премиум төсек жабдықтары',
+            src: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Кешкі жылы жарықтағы қала және тау көрінісі',
+            src: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'solo_studio',
+        name: 'Executive Solo Studio',
+        category: 'business',
+        area: '24 м² • 1 қонақ',
+        tag: 'Жеке іскерлік студия',
+        price: 27000,
+        desc: 'Бір қонаққа арналған жинақы әрі тиімді студия: эргономикалық жұмыс үстелі, жылдам Wi-Fi және тыныш ұйқы аймағы.',
+        perks: ['Эргономикалық жұмыс орны', 'Жылдам Wi-Fi & Mobile Key', 'Wake-up Call сервисі', 'Тегін багаж сақтау'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Executive Solo Studio кеңістігінің жалпы көрінісі',
+            src: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Жазу үстелі мен жұмыс орындығы',
+            src: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Тыныш демалыс және ұйқы аймағы',
+            src: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'twin_pro',
+        name: 'Business Twin Pro',
+        category: 'business',
+        area: '36 м² • 2 қонақ',
+        tag: '2 бөлек кереует',
+        price: 39000,
+        desc: 'Әріптестерге немесе бірге саяхаттайтын екі қонаққа арналған нөмір: екі бөлек кереует, кең жұмыс аймағы және Smart басқару.',
+        perks: ['2 бөлек ортопедиялық кереует', 'Кең жұмыс үстелі', 'Smart Light & Климат', 'Таңғы асқа жеңілдік'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Екі бөлек кереуеті бар Twin нөмірі',
+            src: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Жұмыс үстелі мен іскерлік жабдықтау',
+            src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жарық түсетін панорамалық терезе жағы',
+            src: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'junior_suite',
+        name: 'Junior Garden Suite',
+        category: 'business family',
+        area: '46 м² • 2–3 қонақ',
+        tag: 'Жасыл баққа көрініс',
+        price: 54000,
+        desc: 'Жасыл аллеяға қарайтын жарық жартылай люкс: демалыс диваны, шағын үстел және кең жатын кеңістігі біріктірілген.',
+        perks: ['Демалыс диваны мен үстел', 'Fragrance Menu хош иістері', 'SPA & Фитнес қолжетімді', 'Pillow Menu таңдауы'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Junior Garden Suite нөмірінің жалпы көрінісі',
+            src: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Жұмсақ креслолар мен шағын үстел аймағы',
+            src: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Кешкі жылы шам жарығындағы бөлме',
+            src: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'family_duplex',
+        name: 'Family Duplex Loft',
+        category: 'family vip',
+        area: '78 м² • 4–5 қонақ',
+        tag: 'Отбасылық лофт',
+        price: 88000,
+        desc: 'Биік төбелі заманауи отбасылық лофт: үлкен отбасы үстелі, бөлек демалыс аймағы және балаларға ыңғайлы жағдай.',
+        perks: ['4–5 қонаққа кең орын', 'Отбасылық үстел & Lounge', 'Turn-down Service', 'Бассейн & Ойын бөлмесі'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Family Duplex Loft кеңістігінің жалпы көрінісі',
+            src: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Отбасылық ортақ үстел және отыру аймағы',
+            src: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жоғарғы тыныш жатын бөлігі',
+            src: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'pet_terrace',
+        name: 'Pet-Friendly Terrace Room',
+        category: 'pet family',
+        area: '40 м² • 2–3 қонақ + жануар',
+        tag: 'Жануармен демалыс',
+        price: 46000,
+        desc: 'Үй жануарларымен келетін қонақтарға арналған нөмір: сырғанамайтын еден, жеке төсеніш/ыдыс және серуенге шығуға ыңғайлы аймақ.',
+        perks: ['Pet-Friendly жиынтығы', 'Жақын серуен бағыттары', 'Тазалық & Ауа сүзгісі', 'Mobile Key & Smart Light'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Pet-Friendly нөмірінің жарық ішкі көрінісі',
+            src: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Жануармен серуендеуге ыңғайлы жасыл аймақ',
+            src: 'https://images.unsplash.com/photo-1587381420270-3e1a4810190e?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жатын және демалу бөлігі',
+            src: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'pet_suite',
+        name: 'Pet-Friendly Garden Suite',
+        category: 'pet business',
+        area: '52 м² • 2–4 қонақ + жануар',
+        tag: 'Pet-Friendly Люкс',
+        price: 62000,
+        desc: 'Жануармен бірге ұзақ тұруға арналған кең люкс: бөлек жұмыс/демалыс бұрышы, тыныш орта және таңғы серуенге қолайлы орналасу.',
+        perks: ['Кең Pet-Friendly люкс', 'Жұмыс үстелі & Wi-Fi', 'Fragrance Menu хош иісі', 'Тегін багаж сақтау'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Pet-Friendly Garden Suite жалпы көрінісі',
+            src: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Кең ас/жұмыс үстелі және отыру орны',
+            src: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жатын бөлме мен жұмсақ жарық',
+            src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'spa_wellness_room',
+        name: 'SPA & Wellness Retreat',
+        category: 'vip business',
+        area: '48 м² • 2 қонақ',
+        tag: 'SPA & Тыныштық',
+        price: 68000,
+        desc: 'Күш жинау мен қалпына келуге арналған нөмір: жұмсақ жарық, Fragrance Menu, ортопедиялық жастықтар және SPA аймағына еркін өту.',
+        perks: ['SPA & Саунаға басымдық', 'Pillow Menu + Fragrance Menu', 'Тыныш акустика (36 дБ)', 'Smart Room басқаруы'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Тыныш демалысқа арналған жатын бөлме',
+            src: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'SPA және толық релаксация аймағы',
+            src: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Кешкі демалыс және тыныш ұйқы аймағы',
+            src: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'alatau_corner',
+        name: 'Alatau Corner Panorama',
+        category: 'vip business',
+        area: '56 м² • 2–3 қонақ',
+        tag: 'Бұрыштық панорама',
+        price: 79000,
+        desc: 'Қос панорамалық терезесі бар бұрыштық нөмір: тау мен қала көрінісі, кең жұмыс үстелі және Smart перделер.',
+        perks: ['2 жақты панорамалық терезе', 'Smart Curtains & Light', 'Жұмыс үстелі & Lounge', 'Personalized Mini-bar'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Alatau Corner Panorama бұрыштық бөлмесі',
+            src: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Тау және табиғи пейзаж көрінісі',
+            src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 48%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жатын және демалыс аймағының көрінісі',
+            src: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'diplomatic_residence',
+        name: 'Diplomatic Residence Suite',
+        category: 'vip business family',
+        area: '84 м² • 4 қонақ',
+        tag: 'Резиденция люкс',
+        price: 98000,
+        desc: 'Келіссөздерге және ұзақ іскерлік/отбасылық сапарларға арналған кең резиденция: келіссөз үстелі, қонақ аймағы және жеке сервис.',
+        perks: ['Келіссөз & Жұмыс үстелі', 'Surprise Service & Консьерж', 'Early / Late Check-out', 'Толық Smart Room'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Diplomatic Residence кең қонақ бөлмесі',
+            src: 'https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Келіссөз және жұмыс үстелі аймағы',
+            src: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Жатын және демалыс бөлмесі',
+            src: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      },
+      {
+        id: 'imperial_sky_villa',
+        name: 'Imperial Sky Villa',
+        category: 'vip family',
+        area: '110 м² • 4–6 қонақ',
+        tag: 'Жоғарғы қабат вилласы',
+        price: 145000,
+        desc: 'Ең жоғарғы қабаттағы вилла: кең терраса, жеке қонақ/ас үстелі, Smart Room толық пакеті және жеке консьерж қолдауы.',
+        perks: ['110 м² кең вилла & Терраса', 'Жеке консьерж & Mini-bar', 'SPA, Бассейн & Трансфер', 'Turn-down & Surprise Service'],
+        angles: [
+          {
+            label: '1-ракурс',
+            caption: 'Imperial Sky Villa кеңістігінің жалпы көрінісі',
+            src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '2-ракурс',
+            caption: 'Вилланың негізгі VIP кереуеті мен жатын аймағы',
+            src: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          },
+          {
+            label: '3-ракурс',
+            caption: 'Кешкі жарықтағы вилла мен демалыс аймағы',
+            src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+            pos: '50% 50%'
+          }
+        ]
+      }
+    ];
+
+    const activeRoomAngles = Object.fromEntries(ROOMS_DATA.map(r => [r.id, 0]));
+
+    const MENU_DATA = [
+      {
+        id: 'm1',
+        name: 'Алматылық «Бенедикт» таңғы асы',
+        category: 'breakfast',
+        badge: 'Таңғы ас • 07:00–11:00',
+        weight: '290 г',
+        price: 4200,
+        img: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Қытырлақ бриош тосты, пашот жұмыртқасы, сүрленген албырт (лосось) және голланд соусы. Жанына микрожасыл мен черри қызанағы беріледі.',
+        note: 'Құрамында жұмыртқа, сүт, бидай бар.'
+      },
+      {
+        id: 'm2',
+        name: 'Сүзбелі сырниктер мен тау балы',
+        category: 'breakfast',
+        badge: 'Хит таңғы ас',
+        weight: '260 г',
+        price: 3400,
+        img: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Жұмсақ фермерлік сүзбеден пісірілген алтын түсті сырниктер, қаймақ, Шығыс Қазақстан тау балы және жидек кулисі.',
+        note: 'Қантсыз нұсқасы бар.'
+      },
+      {
+        id: 'm3',
+        name: 'Авокадо мен қуырылған қызанақ боулы',
+        category: 'breakfast',
+        badge: 'Вегетариандық',
+        weight: '310 г',
+        price: 3900,
+        img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Піскен хасс авокадосы, киноа, қызарып піскен қызанақ, чиа дәндері және лимон-зәйтүн майы заправкасы.',
+        note: 'Лактозасыз және өсімдік негізінде.'
+      },
+      {
+        id: 'm4',
+        name: 'Баяу пісірілген сиыр төсі (Brisket)',
+        category: 'mains',
+        badge: 'Бас аспаздан',
+        weight: '360 г',
+        price: 8900,
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85',
+        desc: '10 сағат бойы төмен температурада қақталған шырынды сиыр еті, картоп пюресі, қара өрік глазурі және маринадталған қызыл пияз.',
+        note: 'Өте жұмсақ текстура.'
+      },
+      {
+        id: 'm5',
+        name: 'Атлант лосось филесі шөп соусында',
+        category: 'mains',
+        badge: 'Жеңіл әрі нәрлі',
+        weight: '320 г',
+        price: 9400,
+        img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Грильде пісірілген балық филесі, спаржа, лимон цедрасы және ақ шарап/лимон ноталары бар нәзік соус.',
+        note: 'Омега-3-ке бай.'
+      },
+      {
+        id: 'm6',
+        name: 'Тау шөптерімен маринадталған тауық төсі',
+        category: 'mains',
+        badge: 'Дәруменді',
+        weight: '330 г',
+        price: 5600,
+        img: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Розмарин, тимьян және сарымсақсыз дайындалған жұмсақ тауық филесі, буға піскен брокколи және кілегейлі дәмдеуіш.',
+        note: 'Тапсырыс бойынша пиязсыз/сарымсақсыз дайындалады.'
+      },
+      {
+        id: 'm7',
+        name: 'Арабьятта пен қақталған тауық пастасы',
+        category: 'pasta',
+        badge: 'Итальяндық стиль',
+        weight: '340 г',
+        price: 5200,
+        img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Al dente пенне пастасы, қызанақ пастасы мен піскен қызанақ соусы, тәтті паприка, пармезан және жас насыбайгүл.',
+        note: 'Ащылық деңгейін таңдауға болады.'
+      },
+      {
+        id: 'm8',
+        name: 'Саңырауқұлақ пен трюфель майы қосылған ризотто',
+        category: 'pasta',
+        badge: 'Ароматты',
+        weight: '330 г',
+        price: 6100,
+        img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Арборио күріші, орман қозықұйрықтары мен шампиньондар, выдержанный пармезан және бір тамшы трюфель ароматы.',
+        note: '18 минут баяу араластырылып дайындалады.'
+      },
+      {
+        id: 'm9',
+        name: 'Баск чизкейкі мен таңқурай соусы',
+        category: 'drinks',
+        badge: 'Десерт',
+        weight: '180 г',
+        price: 3200,
+        img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Карамельденген қабығы бар, ортасы кілегейдей балқыған сан-себастьян чизкейкі және қышқылтым таңқурай пюресі.',
+        note: 'Кофе немесе шаймен тамаша үйлеседі.'
+      },
+      {
+        id: 'm10',
+        name: 'Авторлық «Алатау бәйшешегі» шайы',
+        category: 'drinks',
+        badge: 'Ыстық сусын',
+        weight: '450 мл',
+        price: 2300,
+        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1000&q=85',
+        desc: 'Қара және жасыл шай қоспасы, облепиха, жаңа сығылған апельсин шырыны, имбирь және табиғи бал.',
+        note: 'Салқын мезгілде жылытатын сусын.'
+      },
+      {
+        id: 'm11',
+        name: 'Флэт Уайт / Цитрус Айс-Латте',
+        category: 'drinks',
+        badge: 'Кофе картасы',
+        weight: '250 мл',
+        price: 1900,
+        img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85',
+        desc: '100% арабика қос эспрессосы және микрокөбік сүт немесе жазғы сергітетін цитрусты мұзды латте.',
+        note: 'Балама сүт (сұлы, бадам, кокос) қолжетімді.'
+      }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      { name: 'Мадина Н.', rating: 5, text: 'Тау көрінісі керемет, нөмірдегі Smart Room мен жастықтар мәзірі өте ыңғайлы екен. Қайта ораламыз!' },
+      { name: 'Тимур А.', rating: 5, text: 'Іскерлік сапарға келдім — тыныш, интернет жүйелі, кешкі шығу (Late Check-out) мәселесіз шешілді.' },
+      { name: 'Әсел Қ.', rating: 5, text: 'Туған күніме таңғы ас пен жылы комплимент жасады. Сервис деңгейі өте жақсы.' }
+    ];
+
+    const customSelectState = {};
+
+    function initCustomSelect(id, options, initialValue, onChange) {
+      const container = document.getElementById(id);
+      if (!container) return;
+
+      const currentVal = initialValue || container.dataset.value || (options[0] && options[0].value) || '';
+      customSelectState[id] = { options, value: currentVal, onChange };
+      container.dataset.value = currentVal;
+
+      const activeOpt = options.find(o => String(o.value) === String(currentVal)) || options[0];
+
+      container.innerHTML = `
+        <button type="button" class="v-select-trigger" onclick="toggleCustomSelect('${id}', event)">
+          <span class="v-select-label">${activeOpt ? activeOpt.label : ''}</span>
+          <span class="v-select-arrow">▾</span>
+        </button>
+        <div class="v-select-menu">
+          ${options.map(o => `
+            <button type="button" class="v-select-option ${String(o.value) === String(currentVal) ? 'selected' : ''}" onclick="pickCustomSelect('${id}', '${String(o.value).replace(/'/g, "\\'")}', event)">
+              <span>${o.label}</span>
+              <span>${String(o.value) === String(currentVal) ? '✓' : ''}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function getCustomSelectValue(id) {
+      const container = document.getElementById(id);
+      return customSelectState[id] ? customSelectState[id].value : (container ? container.dataset.value : '');
+    }
+
+    function setCustomSelectValue(id, val, fireChange = true) {
+      const st = customSelectState[id];
+      const container = document.getElementById(id);
+      if (!st || !container) return;
+
+      st.value = String(val);
+      container.dataset.value = String(val);
+      const activeOpt = st.options.find(o => String(o.value) === String(val)) || st.options[0];
+      const lbl = container.querySelector('.v-select-label');
+      if (lbl && activeOpt) lbl.textContent = activeOpt.label;
+
+      container.querySelectorAll('.v-select-option').forEach(btn => {
+        const isSel = btn.getAttribute('onclick').includes(`'${String(val).replace(/'/g, "\\'")}'`);
+        btn.classList.toggle('selected', isSel);
+        if (btn.children[1]) btn.children[1].textContent = isSel ? '✓' : '';
+      });
+
+      if (fireChange && typeof st.onChange === 'function') {
+        st.onChange(st.value);
+      }
+    }
+
+    function toggleCustomSelect(id, ev) {
+      if (ev) ev.stopPropagation();
+      const target = document.getElementById(id);
+      const wasOpen = target.classList.contains('open');
+      closeAllCustomSelects();
+      if (!wasOpen) target.classList.add('open');
+    }
+
+    function pickCustomSelect(id, val, ev) {
+      if (ev) ev.stopPropagation();
+      setCustomSelectValue(id, val, true);
+      closeAllCustomSelects();
+    }
+
+    function closeAllCustomSelects() {
+      document.querySelectorAll('.v-select.open').forEach(el => el.classList.remove('open'));
+    }
+
+    document.addEventListener('click', () => closeAllCustomSelects());
+
+    function loadState(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveState(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    let bookings = loadState('valencia_bookings_v1', []);
+    let reviews = loadState('valencia_reviews_v1', DEFAULT_REVIEWS);
+    let selectedDishIds = loadState('valencia_dishes_v1', []);
+    let currentRoomCategory = 'all';
+    let currentDishCategory = 'all';
+    let modalRoomId = null;
+
+    let smartState = {
+      light: true,
+      curtainOpen: true,
+      temp: 22,
+      aroma: 'Ақ шай & Бергамот'
+    };
+
+    const fmtKZT = (n) => Number(n || 0).toLocaleString('ru-RU') + ' ₸';
+
+    function openPage(pageId) {
+      closeAllCustomSelects();
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      if (pageId === 'mybookings') renderMyBookings();
+      if (pageId === 'booking') recalcBooking();
+    }
+
+    function renderAngleBlock(room, angleIdx, prefix = 'card') {
+      const ang = room.angles[angleIdx] || room.angles[0];
+      return `
+        <div class="room-gallery">
+          <div class="room-stage">
+            <img
+              src="${ang.src}"
+              alt="${room.name} — ${ang.label}"
+              style="object-position: ${ang.pos || '50% 50%'};"
+            />
+            <div class="room-stage-overlay">
+              <span class="room-angle-caption">${ang.caption}</span>
+              <span class="tag-pill">${room.tag}</span>
+            </div>
+          </div>
+          <div class="angle-tabs">
+            ${room.angles.map((a, idx) => `
+              <button
+                type="button"
+                class="angle-tab ${idx === angleIdx ? 'active' : ''}"
+                onclick="setRoomAngle('${room.id}', ${idx}, '${prefix}')"
+              >${a.label}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setRoomAngle(roomId, angleIdx, prefix = 'card') {
+      activeRoomAngles[roomId] = angleIdx;
+      if (prefix === 'modal' && modalRoomId === roomId) {
+        const room = ROOMS_DATA.find(r => r.id === roomId);
+        if (room) {
+          document.getElementById('modalRoomGallery').innerHTML = renderAngleBlock(room, angleIdx, 'modal');
+        }
+      }
+      renderRooms(currentRoomCategory);
+    }
+
+    // Rooms
+    function renderRooms(category = currentRoomCategory) {
+      currentRoomCategory = category;
+      const grid = document.getElementById('roomsGrid');
+      if (!grid) return;
+
+      const list = category === 'all'
+        ? ROOMS_DATA
+        : ROOMS_DATA.filter(r => r.category.split(' ').includes(category));
+
+      grid.innerHTML = list.map(r => {
+        const angleIdx = activeRoomAngles[r.id] || 0;
+        return `
+          <div class="card">
+            ${renderAngleBlock(r, angleIdx, 'card')}
+            <div>
+              <h3 style="font-size: 1.35rem;">${r.name}</h3>
+              <small style="color: var(--text-muted);">${r.area}</small>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">${r.desc}</p>
+            <ul class="perks-list">
+              ${r.perks.map(p => `<li>${p}</li>`).join('')}
+            </ul>
+            <div class="card-footer">
+              <div class="price">${fmtKZT(r.price)} <small>/ түн</small></div>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn btn-sm btn-ghost" type="button" onclick="openRoomModal('${r.id}')">Ракурстар &amp; Толығырақ</button>
+                <button class="btn btn-sm btn-primary" type="button" onclick="bookSpecificRoom('${r.id}')">Брондау</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterRooms(cat, btn) {
+      document.querySelectorAll('#page-rooms .filter-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderRooms(cat);
+    }
+
+    function openRoomModal(roomId) {
+      const room = ROOMS_DATA.find(r => r.id === roomId);
+      if (!room) return;
+      modalRoomId = roomId;
+      const angleIdx = activeRoomAngles[roomId] || 0;
+      document.getElementById('modalRoomTitle').textContent = room.name;
+      document.getElementById('modalRoomGallery').innerHTML = renderAngleBlock(room, angleIdx, 'modal');
+      document.getElementById('modalRoomDesc').textContent = `${room.area} • ${room.desc}`;
+      document.getElementById('modalRoomPerks').innerHTML = room.perks.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('modalRoomPrice').innerHTML = `${fmtKZT(room.price)} <small>/ түн</small>`;
+      document.getElementById('modalBookBtn').onclick = () => {
+        closeModal();
+        bookSpecificRoom(room.id);
+      };
+      document.getElementById('roomModal').classList.add('open');
+    }
+
+    function closeModal() {
+      modalRoomId = null;
+      document.getElementById('roomModal').classList.remove('open');
+    }
+
+    function bookSpecificRoom(roomId) {
+      setCustomSelectValue('vselect-bRoom', roomId, true);
+      openPage('booking');
+    }
+
+    // Restaurant menu
+    function renderMenu(category = currentDishCategory) {
+      currentDishCategory = category;
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+
+      const list = category === 'all'
+        ? MENU_DATA
+        : MENU_DATA.filter(d => d.category === category);
+
+      grid.innerHTML = list.map(d => {
+        const isAdded = selectedDishIds.includes(d.id);
+        return `
+          <div class="card">
+            <div class="dish-photo">
+              <img src="${d.img}" alt="${d.name}" loading="lazy" />
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <span class="tag-pill">${d.badge}</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">${d.weight}</span>
+            </div>
+            <h3 style="font-size: 1.2rem;">${d.name}</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">${d.desc}</p>
+            <div class="dish-meta">
+              <span>${d.note}</span>
+            </div>
+            <div class="card-footer">
+              <div class="price">${fmtKZT(d.price)}</div>
+              <button class="btn btn-sm ${isAdded ? 'btn-ghost' : 'btn-primary'}" type="button" onclick="toggleDish('${d.id}')">
+                ${isAdded ? '✓ Тізімде' : '+ Тізімге қосу'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateSelectedDishesSummary();
+    }
+
+    function filterDishes(cat, btn) {
+      document.querySelectorAll('#page-restaurant .filter-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMenu(cat);
+    }
+
+    function toggleDish(dishId) {
+      if (selectedDishIds.includes(dishId)) {
+        selectedDishIds = selectedDishIds.filter(id => id !== dishId);
+      } else {
+        selectedDishIds.push(dishId);
+      }
+      saveState('valencia_dishes_v1', selectedDishIds);
+      renderMenu(currentDishCategory);
+    }
+
+    function clearSelectedDishes() {
+      selectedDishIds = [];
+      saveState('valencia_dishes_v1', selectedDishIds);
+      renderMenu(currentDishCategory);
+    }
+
+    function updateSelectedDishesSummary() {
+      const el = document.getElementById('selectedDishesSummary');
+      if (!el) return;
+      if (!selectedDishIds.length) {
+        el.textContent = 'Әзірге тағам таңдалмаған. Карточкадағы «Тізімге қосу» батырмасын басыңыз.';
+        return;
+      }
+      const chosen = MENU_DATA.filter(d => selectedDishIds.includes(d.id));
+      const sum = chosen.reduce((acc, item) => acc + item.price, 0);
+      el.innerHTML = `<strong>${chosen.map(i => i.name).join(', ')}</strong> — шамамен сома: <strong>${fmtKZT(sum)}</strong>`;
+    }
+
+    function applyDishesToBooking() {
+      if (!selectedDishIds.length) {
+        openPage('booking');
+        return;
+      }
+      const chosen = MENU_DATA.filter(d => selectedDishIds.includes(d.id));
+      const wishInput = document.getElementById('bWish');
+      const dishText = 'Мейрамхана тағамдары: ' + chosen.map(i => `${i.name} (${fmtKZT(i.price)})`).join(', ');
+      if (wishInput) {
+        wishInput.value = wishInput.value ? `${wishInput.value} | ${dishText}` : dishText;
+      }
+      openPage('booking');
+    }
+
+    // Quick search
+    function applyQuickSearch() {
+      const checkin = document.getElementById('quickCheckin')?.value;
+      const nights = Number(getCustomSelectValue('vselect-quickNights') || 2);
+      const guests = Number(getCustomSelectValue('vselect-quickGuests') || 2);
+      const comfort = getCustomSelectValue('vselect-quickComfort') || 'all';
+
+      if (checkin) {
+        const bCheckin = document.getElementById('bCheckin');
+        if (bCheckin) bCheckin.value = checkin;
+      }
+      const bNights = document.getElementById('bNights');
+      if (bNights) bNights.value = nights;
+      setCustomSelectValue('vselect-bGuests', String(guests), false);
+
+      let matchedRoom = 'standard';
+      if (comfort === 'vip') matchedRoom = 'penthouse';
+      else if (comfort === 'family' || guests >= 4) matchedRoom = 'suite';
+      else if (comfort === 'pet' || comfort === 'smart') matchedRoom = 'deluxe';
+
+      setCustomSelectValue('vselect-bRoom', matchedRoom, true);
+      recalcBooking();
+      openPage('booking');
+    }
+
+    // Booking calculation & submit
+    function recalcBooking() {
+      const roomId = getCustomSelectValue('vselect-bRoom') || 'standard';
+      const room = ROOMS_DATA.find(r => r.id === roomId) || ROOMS_DATA[0];
+      const nights = Math.max(1, Math.min(30, Number(document.getElementById('bNights')?.value || 1)));
+
+      let addonsTotal = 0;
+      document.querySelectorAll('.b-addon').forEach(cb => {
+        if (cb.checked) {
+          const base = Number(cb.dataset.price || 0);
+          const perNight = cb.dataset.perNight === '1';
+          addonsTotal += perNight ? base * nights : base;
+        }
+      });
+
+      const subtotal = room.price * nights + addonsTotal;
+      const promoRaw = (document.getElementById('bPromo')?.value || '').trim().toUpperCase();
+      const discount = promoRaw === 'VALENCIA10' ? Math.round(subtotal * 0.1) : 0;
+      const total = Math.max(0, subtotal - discount);
+
+      const elRoom = document.getElementById('cRoomPrice');
+      const elNights = document.getElementById('cNights');
+      const elAddons = document.getElementById('cAddons');
+      const elDiscount = document.getElementById('cDiscount');
+      const elTotal = document.getElementById('cTotal');
+
+      if (elRoom) elRoom.textContent = fmtKZT(room.price);
+      if (elNights) elNights.textContent = `${nights} түн`;
+      if (elAddons) elAddons.textContent = fmtKZT(addonsTotal);
+      if (elDiscount) elDiscount.textContent = discount > 0 ? `-${fmtKZT(discount)}` : '0 ₸';
+      if (elTotal) elTotal.textContent = fmtKZT(total);
+
+      return { room, nights, addonsTotal, discount, total, promoRaw };
+    }
+
+    async function submitBooking(ev) {
+      ev.preventDefault();
+      const calc = recalcBooking();
+      const checkin = document.getElementById('bCheckin').value;
+      const guests = getCustomSelectValue('vselect-bGuests') || '2';
+      const pillow = getCustomSelectValue('vselect-bPillow') || 'Классикалық мамық';
+      const name = document.getElementById('bName').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const payMethod = getCustomSelectValue('vselect-bPayMethod') || 'Kaspi QR / Карта';
+      const wish = document.getElementById('bWish').value.trim();
+
+      const chosenAddons = [];
+      document.querySelectorAll('.b-addon').forEach(cb => {
+        if (cb.checked) {
+          const labelText = cb.parentElement.textContent.trim();
+          chosenAddons.push(labelText);
+        }
+      });
+
+      const code = 'VLN-' + Math.floor(100000 + Math.random() * 900000);
+      const record = {
+        code,
+        roomName: calc.room.name,
+        checkin,
+        nights: calc.nights,
+        guests,
+        pillow,
+        addons: chosenAddons,
+        name,
+        phone,
+        payMethod,
+        wish,
+        promo: calc.promoRaw || null,
+        total: calc.total,
+        createdAt: new Date().toLocaleString('kk-KZ')
+      };
+
+      bookings.unshift(record);
+      saveState('valencia_bookings_v1', bookings);
+      updateBookingsBadge();
+
+      const voucher = document.getElementById('bookingVoucher');
+      voucher.innerHTML = `
+        <strong>Бронь расталды! Код: ${code}</strong><br/>
+        Қонақ: ${name} • Нөмір: ${calc.room.name} (${calc.nights} түн)<br/>
+        Төлем сомасы: <strong>${fmtKZT(calc.total)}</strong> (${payMethod})
+      `;
+      voucher.classList.add('show');
+
+      const tgText =
+        `🏨 <b>ЖАҢА БРОНЬ — VALENCIA</b>\n` +
+        `Код: <code>${code}</code>\n` +
+        `Нөмір: <b>${calc.room.name}</b>\n` +
+        `Кіру күні: <b>${checkin}</b> (${calc.nights} түн)\n` +
+        `Қонақтар: ${guests} • Жастық: ${pillow}\n` +
+        `Қонақ: ${name} (${phone})\n` +
+        `Қызметтер: ${chosenAddons.length ? chosenAddons.join(', ') : 'Жоқ'}\n` +
+        `Төлем: ${payMethod} • Сома: <b>${fmtKZT(calc.total)}</b>` +
+        (calc.promoRaw ? `\nПромокод: ${calc.promoRaw}` : '') +
+        (wish ? `\nТілек: ${wish}` : '');
+
+      await sendTelegram(tgText);
+    }
+
+    function updateBookingsBadge() {
+      const badge = document.getElementById('bookingsBadge');
+      if (badge) badge.textContent = String(bookings.length);
+    }
+
+    function renderMyBookings() {
+      const container = document.getElementById('myBookingsList');
+      if (!container) return;
+
+      if (!bookings.length) {
+        container.innerHTML = `
+          <div class="card">
+            <p style="color: var(--text-muted);">Әзірге сақталған броньдар жоқ. Жаңа бронь рәсімдеу үшін «Брондау» бөліміне өтіңіз.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookings.map(b => `
+        <div class="booking-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <strong>${b.roomName} <span class="tag-pill">${b.code}</span></strong>
+            <span class="price">${fmtKZT(b.total)}</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            Кіру: <strong>${b.checkin}</strong> • ${b.nights} түн • ${b.guests} қонақ<br/>
+            Қонақ: ${b.name} (${b.phone}) • Жастық: ${b.pillow}
+          </p>
+          ${b.addons && b.addons.length ? `<p style="font-size: 0.84rem; margin-top: 6px;">Қызметтер: ${b.addons.join(', ')}</p>` : ''}
+          ${b.wish ? `<p style="font-size: 0.84rem; color: var(--gold); margin-top: 4px;">Тілек: ${b.wish}</p>` : ''}
+          <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <small style="color: var(--text-muted);">${b.createdAt}</small>
+            <button class="btn btn-sm btn-ghost" type="button" onclick="cancelBooking('${b.code}')">Бас тарту</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cancelBooking(code) {
+      bookings = bookings.filter(b => b.code !== code);
+      saveState('valencia_bookings_v1', bookings);
+      updateBookingsBadge();
+      renderMyBookings();
+    }
+
+    // Reviews
+    function renderReviews() {
+      const homeList = document.getElementById('homeReviewsList');
+      if (!homeList) return;
+      const stars = (n) => '★'.repeat(Number(n) || 5) + '☆'.repeat(Math.max(0, 5 - (Number(n) || 5)));
+      homeList.innerHTML = reviews.slice(0, 6).map(r => `
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong>${r.name}</strong>
+            <span style="color: var(--gold); letter-spacing: 2px;">${stars(r.rating)}</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">«${r.text}»</p>
+        </div>
+      `).join('');
+    }
+
+    function addReview(ev) {
+      ev.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const rating = Number(getCustomSelectValue('vselect-revRating') || 5);
+      const text = document.getElementById('revText').value.trim();
+      if (!name || !text) return;
+
+      reviews.unshift({ name, rating, text });
+      saveState('valencia_reviews_v1', reviews);
+      renderReviews();
+      ev.target.reset();
+      alert('Рақмет! Пікіріңіз жарияланды.');
+    }
+
+    // Smart Room simulator
+    function updateSmartUI() {
+      const sim = document.getElementById('smartSimulator');
+      const badges = document.getElementById('simBadges');
+      const title = document.getElementById('simTitle');
+      const desc = document.getElementById('simDesc');
+
+      const lightLabel = document.getElementById('lightStateLabel');
+      const lightTrack = document.getElementById('lightTrack');
+      const curtainLabel = document.getElementById('curtainStateLabel');
+      const curtainTrack = document.getElementById('curtainTrack');
+      const tempVal = document.getElementById('tempVal');
+
+      if (!sim) return;
+
+      sim.classList.toggle('lights-off', !smartState.light);
+      sim.classList.toggle('curtains-closed', !smartState.curtainOpen);
+
+      if (lightLabel) lightLabel.textContent = smartState.light ? 'Қосулы' : 'Өшірулі';
+      if (lightTrack) lightTrack.classList.toggle('active', smartState.light);
+
+      if (curtainLabel) curtainLabel.textContent = smartState.curtainOpen ? 'Ашық' : 'Жабық';
+      if (curtainTrack) curtainTrack.classList.toggle('active', smartState.curtainOpen);
+
+      if (tempVal) tempVal.textContent = String(smartState.temp);
+
+      if (badges) {
+        badges.innerHTML = `
+          <span class="sim-badge">${smartState.light ? '💡 Жарық қосулы' : '🌙 Түнгі режим'}</span>
+          <span class="sim-badge">${smartState.curtainOpen ? '🏔️ Тау көрінісі ашық' : '🪟 Перде жабық'}</span>
+          <span class="sim-badge">🌡️ ${smartState.temp}°C</span>
+          <span class="sim-badge">✨ ${smartState.aroma}</span>
+        `;
+      }
+
+      if (title) {
+        title.textContent = smartState.light ? 'Smart Suite — Жарық және жайлылық' : 'Smart Suite — Кешкі тыныштық режимі';
+      }
+
+      if (desc) {
+        desc.textContent = `Жарық: ${smartState.light ? 'қосулы' : 'өшірулі'}, перде: ${smartState.curtainOpen ? 'ашық' : 'жабық'}, температура: ${smartState.temp}°C, Fragrance Menu: «${smartState.aroma}».`;
+      }
+    }
+
+    function toggleSmartLight() {
+      smartState.light = !smartState.light;
+      updateSmartUI();
+    }
+
+    function toggleCurtain() {
+      smartState.curtainOpen = !smartState.curtainOpen;
+      updateSmartUI();
+    }
+
+    function changeTemp(delta) {
+      smartState.temp = Math.max(16, Math.min(30, smartState.temp + delta));
+      updateSmartUI();
+    }
+
+    function selectAroma(btn) {
+      document.querySelectorAll('#aromaChips .aroma-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      smartState.aroma = btn.dataset.aroma || btn.textContent.trim();
+      updateSmartUI();
+    }
+
+    // Contact form
+    async function sendContact(ev) {
+      ev.preventDefault();
+      const name = document.getElementById('ctName').value.trim();
+      const phone = document.getElementById('ctPhone').value.trim();
+      const msg = document.getElementById('ctMsg').value.trim();
+
+      const reply = document.getElementById('contactReply');
+      reply.innerHTML = `<strong>Хабарлама қабылданды!</strong> Қоңырау шалу қажет болса: ${PHONE_24_7}.`;
+      reply.classList.add('show');
+
+      await sendTelegram(
+        `✉️ <b>КЕРІ БАЙЛАНЫС — VALENCIA</b>\n` +
+        `Аты: ${name}\n` +
+        `Байланыс: ${phone}\n` +
+        `Хабарлама: ${msg}`
+      );
+      ev.target.reset();
+    }
+
+    // Concierge chat
+    function toggleChat(forceState) {
+      const drawer = document.getElementById('chatDrawer');
+      if (!drawer) return;
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('open', forceState);
+      } else {
+        drawer.classList.toggle('open');
+      }
+    }
+
+    function appendChatMsg(text, sender = 'bot') {
+      const box = document.getElementById('chatMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askBot(questionText) {
+      toggleChat(true);
+      appendChatMsg(questionText, 'user');
+      const q = questionText.toLowerCase();
+
+      let reply = 'Бізбен тәулік бойы хабарласа аласыз: ' + PHONE_24_7 + '. Брондау бөлімінде нөмір мен қосымша қызметтерді лезде есептеуге болады.';
+      if (q.includes('таңғы') || q.includes('трансфер')) {
+        reply = 'Таңғы ас — 4 500 ₸/түн (мейрамханада немесе нөмірге жеткізу), әуежайдан трансфер — 12 000 ₸. Брондау формасында оңай қосуға болады.';
+      } else if (q.includes('мейрамхана') || q.includes('тағам') || q.includes('ас')) {
+        reply = '«Мейрамхана» бөлімінде таңғы астар (Бенедикт, сырниктер, боул), сиыр төсі, лосось, паста/ризотто, чизкейк және авторлық шайлар бар.';
+      } else if (q.includes('промокод') || q.includes('жеңілдік')) {
+        reply = 'Брондау кезінде VALENCIA10 промокодын енгізіңіз — жалпы сомаға 10% жеңілдік автоматты есептеледі.';
+      } else if (q.includes('smart') || q.includes('кілт')) {
+        reply = 'Smart Room арқылы жарықты, пердені, 16–30°C климатты және Fragrance Menu хош иістерін басқаруға болады. Сервис бөлімінде симулятор бар.';
+      } else if (q.includes('жануар') || q.includes('pet')) {
+        reply = 'Иә, VALENCIA Pet-Friendly қонақүйі: келісім бойынша нөмірлерге жануарлармен орналасуға болады.';
+      }
+
+      setTimeout(() => appendChatMsg(reply, 'bot'), 220);
+    }
+
+    function sendChatInput(ev) {
+      ev.preventDefault();
+      const input = document.getElementById('chatInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askBot(val);
+    }
+
+    async function sendTelegram(htmlMessage) {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+      try {
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: htmlMessage,
+            parse_mode: 'HTML'
+          })
+        });
+      } catch (e) {}
+    }
+
+    function initApp() {
+      const today = new Date().toISOString().split('T')[0];
+      const qCheckin = document.getElementById('quickCheckin');
+      const bCheckin = document.getElementById('bCheckin');
+      if (qCheckin && !qCheckin.value) qCheckin.value = today;
+      if (bCheckin && !bCheckin.value) bCheckin.value = today;
+
+      initCustomSelect('vselect-quickNights', [
+        { value: '1', label: '1 түн' },
+        { value: '2', label: '2 түн' },
+        { value: '3', label: '3 түн' },
+        { value: '5', label: '5 түн' },
+        { value: '7', label: '7 түн' }
+      ], '2');
+
+      initCustomSelect('vselect-quickGuests', [
+        { value: '1', label: '1 қонақ' },
+        { value: '2', label: '2 қонақ' },
+        { value: '3', label: '3 қонақ' },
+        { value: '4', label: '4 қонақ' }
+      ], '2');
+
+      initCustomSelect('vselect-quickComfort', [
+        { value: 'all', label: 'Кез келген санат' },
+        { value: 'smart', label: 'Smart Room & Тау' },
+        { value: 'family', label: 'Отбасылық' },
+        { value: 'pet', label: 'Pet-Friendly' },
+        { value: 'vip', label: 'VIP / Пентхаус' }
+      ], 'all');
+
+      initCustomSelect('vselect-bRoom', ROOMS_DATA.map(r => ({
+        value: r.id,
+        label: `${r.name} — ${fmtKZT(r.price)} / түн`
+      })), 'standard', () => recalcBooking());
+
+      initCustomSelect('vselect-bGuests', [
+        { value: '1', label: '1 қонақ' },
+        { value: '2', label: '2 қонақ' },
+        { value: '3', label: '3 қонақ' },
+        { value: '4', label: '4 қонақ' }
+      ], '2');
+
+      initCustomSelect('vselect-bPillow', [
+        { value: 'Классикалық мамық', label: 'Классикалық мамық' },
+        { value: 'Ортопедиялық', label: 'Ортопедиялық' },
+        { value: 'Гипоаллергенді', label: 'Гипоаллергенді' }
+      ], 'Классикалық мамық');
+
+      initCustomSelect('vselect-bPayMethod', [
+        { value: 'Kaspi QR / Карта (онлайн)', label: 'Kaspi QR / Карта (онлайн)' },
+        { value: 'Қолма-қол (ресепшнде)', label: 'Қолма-қол (ресепшнде)' },
+        { value: 'Шот арқылы (корпоративтік)', label: 'Шот арқылы (корпоративтік)' }
+      ], 'Kaspi QR / Карта (онлайн)');
+
+      initCustomSelect('vselect-revRating', [
+        { value: '5', label: '★★★★★ (5 / 5 — Керемет)' },
+        { value: '4', label: '★★★★☆ (4 / 5 — Жақсы)' },
+        { value: '3', label: '★★★☆☆ (3 / 5 — Орташа)' }
+      ], '5');
+
+      renderRooms('all');
+      renderMenu('all');
+      renderReviews();
+      updateSmartUI();
+      updateBookingsBadge();
+      recalcBooking();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
